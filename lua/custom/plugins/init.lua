@@ -17,8 +17,12 @@ return {
     config = function()
       local dap = require 'dap'
       vim.keymap.set('n', '<leader>db', dap.toggle_breakpoint, { desc = 'Toggle a breakpoint' })
+      vim.keymap.set('n', '<leader>dr', '<cmd> DapClearBreakpoints <CR>', { desc = 'Clear all breakpoints' })
       vim.keymap.set('n', '<leader>dc', dap.continue, { desc = 'Continue the debugger' })
       vim.keymap.set('n', '<leader>dt', dap.terminate, { desc = 'Terminate the debugger' })
+      vim.keymap.set('n', '<leader>dv', dap.step_over, { desc = 'Step over' })
+      vim.keymap.set('n', '<leader>di', dap.step_into, { desc = 'Step into' })
+      vim.keymap.set('n', '<leader>do', dap.step_out, { desc = 'Step out' })
     end,
   },
   {

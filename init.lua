@@ -169,9 +169,15 @@ vim.o.confirm = true
 -- [[ Basic Keymaps ]]
 --  See `:help vim.keymap.set()`
 
--- Clear highlights on search when pressing <Esc> in normal mode
+-- Clear multicursor and highlights on search when pressing <Esc> in normal mode
 --  See `:help hlsearch`
-vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
+
+local mc_ns = vim.api.nvim_create_namespace 'nvim.multicursor'
+vim.keymap.set('n', '<Esc>', function()
+  vim.cmd 'nohlsearch'
+
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end)
 
 -- Diagnostic Config & Keymaps
 -- See :help vim.diagnostic.Opts
@@ -656,6 +662,21 @@ require('lazy').setup({
         tailwindcss = {
           filetypes = { 'html', 'css', 'scss', 'javascript', 'javascriptreact', 'typescript', 'typescriptreact' },
         },
+        arduino_language_server = {
+          cmd = {
+            'arduino-language-server',
+            '-clangd',
+            '/usr/bin/clangd',
+            '-cli',
+            '/opt/homebrew/bin/arduino-cli',
+            '-cli-config',
+            '/Users/hheight/Library/Arduino15/arduino-cli.yaml',
+            '-fqbn',
+            'arduino:renesas_uno:unor4wifi',
+          },
+          filetypes = { 'arduino', 'ino' },
+        },
+        astro = {},
         --
 
         -- Special Lua Config, as recommended by neovim help docs
@@ -760,6 +781,7 @@ require('lazy').setup({
         html = { 'prettierd', 'prettier', stop_after_first = true },
         json = { 'prettierd', 'prettier', stop_after_first = true },
         jsonc = { 'prettierd', 'prettier', stop_after_first = true },
+        astro = { 'prettierd', 'prettier', stop_after_first = true },
       },
     },
   },
@@ -815,13 +837,14 @@ require('lazy').setup({
         --
         -- All presets have the following mappings:
         -- <tab>/<s-tab>: move to right/left of your snippet expansion
-        -- <c-space>: Open menu or open docs if already open
+        -- <c-k>: Open menu or open docs if already open
         -- <c-n>/<c-p> or <up>/<down>: Select next/previous item
         -- <c-e>: Hide menu
         -- <c-k>: Toggle signature help
         --
         -- See :h blink-cmp-config-keymap for defining your own keymap
         preset = 'default',
+        ['<C-k>'] = { 'show_documentation' },
 
         -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
         --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
@@ -834,7 +857,7 @@ require('lazy').setup({
       },
 
       completion = {
-        -- By default, you may press `<c-space>` to show the documentation.
+        -- By default, you may press `<c-k>` to show the documentation.
         -- Optionally, set `auto_show = true` to show the documentation after a delay.
         documentation = { auto_show = false, auto_show_delay_ms = 500 },
       },
@@ -902,7 +925,7 @@ require('lazy').setup({
       require('mini.surround').setup()
 
       -- Autopairs
-      require('mini.pairs').setup()
+      -- require('mini.pairs').setup()
 
       -- Simple and easy statusline.
       --  You could remove this setup call if you don't like it,
