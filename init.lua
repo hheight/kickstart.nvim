@@ -235,7 +235,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
   group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op { higroup = 'Visual', timeout = 300 }
   end,
 })
 
@@ -641,8 +641,12 @@ require('lazy').setup({
       --  See `:help lsp-config` for information about keys and how to configure
       ---@type table<string, vim.lsp.Config>
       local servers = {
-        clangd = {},
-        gopls = {},
+        clangd = {
+          filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' },
+        },
+        gopls = {
+          filetypes = { 'go', 'gomod', 'gowork' },
+        },
         pyright = {},
         codelldb = {},
         -- rust_analyzer = {},
@@ -654,7 +658,9 @@ require('lazy').setup({
         -- But for many setups, the LSP (`ts_ls`) will work just fine
         ts_ls = {},
         cssls = {},
-        yamlls = {},
+        yamlls = {
+          filetypes = { 'yaml' },
+        },
         jsonls = {},
         html = {},
         prismals = {},
@@ -674,7 +680,7 @@ require('lazy').setup({
             '-fqbn',
             'arduino:renesas_uno:unor4wifi',
           },
-          filetypes = { 'arduino', 'ino' },
+          filetypes = { 'arduino' },
         },
         astro = {},
         --
